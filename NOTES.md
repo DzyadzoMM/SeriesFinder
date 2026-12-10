@@ -1,5 +1,7 @@
 # Notes
 
+Сайт: https://seriesfinder-beta.vercel.app/
+
 ## Feature 1
 
 ### Prompt
