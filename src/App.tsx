@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { LoadingSpinner } from './components/LoadingSpinner'
 import { SearchInput } from './components/SearchInput'
 import { ShowCard } from './components/ShowCard'
+import { ThemeToggle } from './components/ThemeToggle'
 import { useDebouncedValue } from './hooks/useDebouncedValue'
 import { useShows } from './hooks/useShows'
 
@@ -13,10 +14,11 @@ function App() {
   return (
     <div className="min-h-screen">
       <header className="border-b border-border bg-surface">
-        <div className="mx-auto max-w-6xl px-4 py-4">
+        <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
           <h1 className="text-2xl font-bold tracking-tight">
             Series<span className="text-accent">Finder</span>
           </h1>
+          <ThemeToggle />
         </div>
       </header>
       <main className="mx-auto max-w-6xl px-4 py-8">
