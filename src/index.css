@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Dark theme is enabled by the `dark` class on <html>. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Semantic color tokens. Light theme values. */
+:root {
+  --sf-background: var(--color-zinc-50);
+  --sf-surface: var(--color-white);
+  --sf-foreground: var(--color-zinc-900);
+  --sf-muted: var(--color-zinc-500);
+  --sf-border: var(--color-zinc-200);
+  --sf-accent: var(--color-indigo-600);
+  --sf-accent-foreground: var(--color-white);
+  --sf-star: var(--color-amber-400);
+  color-scheme: light;
+}
+
+/* Dark theme values. */
+.dark {
+  --sf-background: var(--color-zinc-950);
+  --sf-surface: var(--color-zinc-900);
+  --sf-foreground: var(--color-zinc-100);
+  --sf-muted: var(--color-zinc-400);
+  --sf-border: var(--color-zinc-800);
+  --sf-accent: var(--color-indigo-400);
+  --sf-accent-foreground: var(--color-zinc-950);
+  --sf-star: var(--color-amber-400);
+  color-scheme: dark;
+}
+
+/* Expose tokens as Tailwind utilities: bg-background, text-foreground, border-border, ... */
+@theme inline {
+  --color-background: var(--sf-background);
+  --color-surface: var(--sf-surface);
+  --color-foreground: var(--sf-foreground);
+  --color-muted: var(--sf-muted);
+  --color-border: var(--sf-border);
+  --color-accent: var(--sf-accent);
+  --color-accent-foreground: var(--sf-accent-foreground);
+  --color-star: var(--sf-star);
+}
+
+@layer base {
+  body {
+    @apply min-h-screen bg-background text-foreground antialiased;
+  }
+}
